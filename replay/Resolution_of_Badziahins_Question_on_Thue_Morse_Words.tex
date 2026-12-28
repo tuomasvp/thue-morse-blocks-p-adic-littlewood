@@ -1,0 +1,689 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsfonts,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[top=24mm,bottom=25mm,left=25mm,right=25mm,headheight=14pt,footskip=24pt]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Resolution of Badziahin's Question on Thue-Morse Words in the p-Adic Littlewood Problem},pdfauthor={Tuomas Peronvuo}}
+\allowdisplaybreaks[2]
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\II}{\mathrm I}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\law}{\operatorname{Law}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Cl}{\overline{Y}}
+\newcommand{\ol}{\overline}
+\newcommand{\mat}[4]{\left(\begin{smallmatrix}#1&#2\\#3&#4\end{smallmatrix}\right)}
+\newcommand{\du}{\,\mathrm du}
+\newcommand{\dt}{\,\mathrm dt}
+\newcommand{\restr}{\,\big|\,}
+\newcommand{\nn}[1]{\left\lfloor b^n #1\right\rfloor}
+\newcommand{\pf}{\mathcal B}
+\newcommand{\q}[2]{[#1]_{#2}}
+\newcommand{\FO}{\mathsf F}
+\newcommand{\Ent}{h_{\rm j}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Zp}{\mathbb Z_p}
+\newcommand{\Qp}{\mathbb Q_p}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\Lmad}{\mathbf{LMad}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\vp}{v_p}
+\newcommand{\oo}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Pp}{\mathbb P^1(\Qp)}
+
+\title[Thue--Morse Blocks in the \texorpdfstring{$p$}{p}-Adic Littlewood Problem]{Resolution of Badziahin's Question on Thue--Morse Words in the \texorpdfstring{$p$}{p}-Adic Littlewood Problem}
+\author{Tuomas Peronvuo}
+\address{Independent Researcher}
+\date{December 28, 2026}
+\subjclass[2020]{11J13, 11J61, 11J70, 68R15}
+\keywords{$p$-adic Littlewood conjecture, Thue--Morse word, continued fractions, $\Lmad$, projective dynamics}
+
+\begin{document}
+
+\begin{abstract}
+Badziahin (\arx{1406.3594}, p.~6; Sydney 2017, p.~9) asked whether the Thue--Morse word admits a $p$-adic projective coordinate $[q]\in\Pp$ giving a point of $\Lmad$. We resolve this question negatively for every prime $p$, and more generally after replacing the two letters by arbitrary nonempty blocks $U,V$ of positive continued-fraction digits satisfying $UV\ne VU$, as well as for every word in the shift-orbit closure. Consequently, any putative counterexample to the $p$-adic Littlewood conjecture has a finite upper bound on the lengths of factors shared with the coded Thue--Morse word. The proof combines three-return compact subgroups, the Thue--Morse matrix trace recursions, a quadratic projective obstruction, a $2$-adic rate comparison, and---at $p=3$ for general blocks---an order-three lattice construction contrasting $2^m$ distinct residue classes against the uniform zero-box-dimension theorem of Badziahin, Bugeaud, Einsiedler, and Kleinbock.
+\end{abstract}
+
+\maketitle
+
+\section{Statement and conventions}
+For a prime $p$ put $\vp(p)=1$ and $|x|_p=p^{-\vp(x)}$. Represent a line
+of $\Pp$ by a column $q\in\Zp^2$ with $\max_i |q_i|_p=1$.
+For $c>0$ write
+\[
+ \cB_c=\{[q]:\ \|v\|_\infty^2 |q^{\mathsf T}v|_p\ge c
+                \text{ for every }0\ne v\in\Z^2\}.
+\]
+Here $\|v\|_\infty$ is the ordinary real maximum norm. The condition is
+independent of the normalized representative. Each $\cB_c$ is closed and
+contains no rational line. Taking the union over $c>0$ gives the same
+condition as using strict inequalities with an unspecified uniform
+constant.
+
+For a positive digit $j$ and a word $W=w_1\cdots w_k$ put
+\[
+ A_j=\mat{0}{1}{1}{j},\qquad M(W)=A_{w_k}\cdots A_{w_1},\qquad
+ M(\varnothing)=I.
+\]
+Thus $M(UV)=M(V)M(U)$. For a one-sided word $w$ let $M_i(w)$ be the
+transfer of its first $i$ digits. Membership in $\Lmad$ for a word on a
+finite alphabet requires $[M_i(w)q]\in\cB_c$ for all $i\ge0$ for some
+common $c>0$. This is the forward convention of~\cite[\S2]{Bad}.
+If one starts at $i=1$, a single inverse integral unimodular matrix merely
+changes the constant.
+
+Let $\sigma(0)=01$, $\sigma(1)=10$ and $\mathbf t=\lim_n\sigma^n(0)$.
+Let $\varphi(0)=U$, $\varphi(1)=V$ be nonempty finite words of positive
+integers, and set $w=\varphi(\mathbf t)$.
+
+\begin{theorem}\label{thm:main}
+If $UV\ne VU$, for every prime $p$ and every $[q]\in\Pp$,
+\[
+ \inf_{i\ge0}\ \inf_{0\ne v\in\Z^2}
+       \|v\|_\infty^2\, |(M_i(w)q)^{\mathsf T}v|_p=0 .
+\]
+The same holds for every word in the shift-orbit closure of $w$.
+\end{theorem}
+
+In particular the single-digit case $U\ne V$ answers the question after
+Theorem 4 of Badziahin~\cite{Bad}. That question is about a word in a
+\emph{limiting} system. Even if an original continued fraction is not
+Thue--Morse, its sequence of tails could in principle approach that word.
+The result rules this out for a counterexample to the $p$-adic Littlewood
+conjecture, by Proposition 2 of~\cite{Bad}. We give the short reduction
+at the end. We do not assert the conjecture for general continued fractions.
+
+\section{Two facts about projective directions}
+For normalized columns set
+$d_p([q],[r])=|\det(q,r)|_p$. The group $\GL_2(\Zp)$ preserves this
+metric and acts on projective classes modulo $p^k$. In a ball of radius
+$p^{-l}$ for $l\ge1$ one can use a common unit coordinate as denominator.
+Thus a ball of that radius is the union of $p^{k-l}$ distinct classes
+modulo $p^k$ for $k\ge l$.
+
+\begin{lemma}\label{lem:holes}
+Given $c>0$, some integer $C=C(p,c)$ has the following property.
+For $l\ge1$ and $[q]\in\cB_c$, the ball of radius $p^{-l}$ about $[q]$
+contains a residue class modulo $p^{l+C}$ disjoint from $\cB_c$.
+\end{lemma}
+\begin{proof}
+For each $k>0$, the pigeonhole principle applied to $q^{\mathsf T}v$
+modulo $p^k$ on the integer square $[0,\lceil p^{k/2}\rceil]^2$ gives
+$0\ne v\in\Z^2$ of norm at most $2p^{k/2}$ with
+$|q^{\mathsf T}v|_p\le p^{-k}$. Write $v=p^m v_0$ with $v_0$ primitive
+at $p$. The inequality for $q$ gives
+$c\le\|v_0\|_\infty^2 |q^{\mathsf T}v_0|_p\le 4p^{-m}$.
+Choose a fixed $m_0\ge0$ bounding $m$ and put $k=l+m_0$.
+The rational line orthogonal to $v_0$ lies within $p^{-l}$ of $[q]$.
+Throughout its class modulo $p^{l+C}$ the product tested with $v_0$
+is at most $4p^{m_0-C}<c$ if $C$ is large enough.
+\end{proof}
+
+\begin{lemma}\label{lem:ball}
+Let $T\in I+p^h M_2(\Zp)$, with $h\ge1$ for odd $p$ and $h\ge2$ for
+$p=2$. If $l=\vp(\det(q,Tq))<\infty$, the points $[T^j q]$ for
+$0\le j<p^{k-l}$ cover every class modulo $p^k$ in the ball of
+radius $p^{-l}$ about $[q]$, for any $k>l$.
+\end{lemma}
+\begin{proof}
+For $m\ge1$ write $T^m-I=(T-I)S_m$, where $S_m=\sum_{j=0}^{m-1}T^j$.
+If $p\nmid m$ then the scalar coefficient of $T$ in the Cayley--Hamilton
+expression of $T^m$ is congruent to $m$ modulo $p$ (reduce the power
+modulo $(X-1)^2$ over $\mathbb F_p$).
+For $m=p$ that coefficient has valuation exactly one. To see the latter
+put $E=T-I$. In the reduction $E^j=u_j E+v_j I$ one has
+$\vp(u_j)\ge (j-1)h$ for $j\ge1$, by the recurrence using
+$\tr E\in p^h\Zp$ and $\det E\in p^{2h}\Zp$.
+Expanding $(I+E)^p$ gives coefficient $p$ modulo $p^2$, including at
+$p=2$ with $h\ge2$. Applying this calculation successively to $T^{p^a}$
+and finally to the prime-to-$p$ power yields
+\[
+ \vp\big(\det(q,T^m q)\big)=l+\vp(m).
+\]
+By the isometry property the indicated $p^{k-l}$ points are pairwise
+distinct modulo $p^k$ and all in the stated ball. Their count proves
+the lemma.
+\end{proof}
+
+\begin{corollary}\label{cor:finite}
+If a compact subgroup $H\le\GL_2(\Zp)$ has $H[q]\subset\cB_c$, then
+$H[q]$ is finite. If additionally $H\le\SL_2(\Zp)$ is infinite, this
+orbit has at most two points.
+\end{corollary}
+\begin{proof}
+Every element of the finite-index subgroup congruent to the identity
+modulo $p^2$ must fix $[q]$. Otherwise Lemmas~\ref{lem:holes} and
+\ref{lem:ball} contradict the hypothesis. If there were at least three
+points in the finite orbit, the kernel of its permutation action would
+fix three distinct lines and hence consist of scalars. In determinant one
+there are at most two scalar matrices.
+\end{proof}
+
+\section{An exceptional quadratic direction}\label{sec:quad}
+This section gives the quadratic obstruction used in both residue regimes.
+The quadratic approximation results in~\cite{deM,BDM} also use units
+and $p$-units. The argument here keeps track of the resulting integral
+forms along the entire digit orbit.
+
+\begin{lemma}\label{lem:quad}
+Let $Z$ be a traceless integral two-by-two matrix with positive off-diagonal
+entries and $Z^2=D I$ for a positive integer $D$. Suppose $[q]$ is a
+$p$-adic eigenline of $Z$ and $[M_i(w)q]\in\cB_c$ for every $i\ge0$.
+Then the positive digit word $w$ is eventually periodic.
+\end{lemma}
+
+\begin{proof}
+If $D$ is a square the eigenlines are rational and the hypothesis is
+impossible. Otherwise $K=\QQ(\sqrt D)$ is real quadratic. Take the
+embedding into $\Qp$ sending $\sqrt D$ to the eigenvalue of $q$. It
+exists since $q$ is an eigenvector over $\Qp$. A bar denotes the other
+conjugate. Write $v_1,v_2$ for the valuations given by this embedding
+and by its conjugate. The elementary construction in the appendix
+gives a totally positive unit $\eta$ of norm one with first real
+embedding $>1$ and a totally positive algebraic integer $\beta$ with
+\[
+ v_1(\beta)=s>0,\quad v_2(\beta)=0,\quad
+ N_{K/\QQ}(\beta)=p^s .
+\]
+For the two real embeddings $\iota_\pm$, define
+$R(\gamma)=\iota_+(\gamma)/\iota_-(\gamma)$ on totally positive elements.
+The ratio $\log R(\beta)/\log R(\eta)$ is irrational. An equality
+$R(\beta)^j=R(\eta)^k$ with $j\ne0$ would imply
+$\beta^j/\eta^k\in\QQ$, contradicting its distinct valuations.
+
+Let $Q(v)=\det(v,Z^{\mathsf T}v)$. For $\gamma=x+y\sqrt D$ use the
+rational matrix $G(\gamma)=xI+y Z^{\mathsf T}$. Its determinant is
+$N(\gamma)$, and
+\[
+ Q(G(\gamma)v)=N(\gamma)Q(v),\qquad
+ q^{\mathsf T}G(\gamma)=\gamma\,q^{\mathsf T}
+\]
+in the indicated embedding for the second identity. There is a fixed
+positive integer $d$ with $dG(\gamma)$ integral for every algebraic
+integer $\gamma$ of $K$. For example $d=2D$ works, since the traces
+of $\gamma$ and $\sqrt D\gamma$ are integers.
+
+Choose two nonzero integer seed vectors, one in each of the two open
+projective arcs between the real eigenlines of $Z^{\mathsf T}$.
+The nonzero integer vectors
+\[
+ v=dG(\beta^j\eta^k)v_0,\qquad j\ge0,\quad k\in\Z,
+\]
+using the two seeds $v_0$, have dense real projective directions.
+In an eigenbasis the two coordinate ratios have their signs preserved
+and their log magnitudes translated by
+$j\log R(\beta)+k\log R(\eta)$, a dense set by irrational rotation.
+Moreover for a constant depending only on the chosen data,
+\begin{equation}\label{eq:norm}
+ |Q(v)|\, |q^{\mathsf T}v|_p\le C_0 ,
+\end{equation}
+since the real norm factor $p^{sj}$ cancels the $p$-adic factor $p^{-sj}$.
+
+Put $M=M_i(w)$. For each such $v$ let $u=M^{-\mathsf T}v\in\Z^2$.
+Since $M$ is unimodular, $Mq$ is still normalized. The lower bound for
+$[Mq]$ and~\eqref{eq:norm} give
+\[
+ c\,|Q(M^{\mathsf T}u)|\le C_0\|u\|_\infty^2 .
+\]
+For each fixed $M$ these directions of $u$ are dense. The inequality
+extends to every real $u$ by homogeneity and continuity, with the same
+constant for all $i$. Thus the integral binary quadratic forms
+$u\mapsto Q(M_i(w)^{\mathsf T}u)$ have bounded coefficients and form a
+finite set.
+
+Let $z_+$ be a positive real eigenvector of $Z$ for $\sqrt D$, which
+exists since the off-diagonal entries are positive. Its orthogonal line
+is an eigenline of $Z^{\mathsf T}$. Consequently the line orthogonal
+to $M_i(w)z_+$ is one of the null lines of this finite set of forms.
+The positive ratios $r_i=(M_i(w)z_+)_1/(M_i(w)z_+)_2$ therefore form a
+finite set. For $i\ge1$ one has $0<r_i<1$, and
+\[
+ r_{i+1}=\frac1{w_{i+1}+r_i}.
+\]
+On the recurrent values the predecessor is uniquely determined by the
+fractional part of $1/r_{i+1}$. After ignoring the finitely occurring
+values, every value has both a predecessor and a successor among this
+finite set. Hence the predecessor map is a permutation and the ratios,
+and therefore the digits, are eventually periodic.
+\end{proof}
+
+\section{Block matrices and returns}\label{sec:returns}
+Index the letters of $\mathbf t$ from zero. They satisfy
+$\mathbf t_{2j}=\mathbf t_j$ and $\mathbf t_{2j+1}=1-\mathbf t_j$.
+An eventual even period would give half that period. An odd period
+$2a+1$ would imply both $\mathbf t_j=1-\mathbf t_{j+a}$ and
+$1-\mathbf t_j=\mathbf t_{j+a+1}$ for all large $j$, forcing eventual
+constancy. Thus $\mathbf t$ is not eventually periodic.
+
+Neither is $w$. Indeed a coding by two noncommuting words can only have
+eventually periodic output on eventually periodic input. Prove this by
+induction on total code length. If neither is a prefix of the other,
+bounded look-ahead determines the next block. Far enough into a periodic
+tail the position modulo its period determines the decoded letter and
+the next position, so the input is eventually periodic. If for example
+$V=UW$, then $U,W$ do not commute. The shorter coding by $U,W$ has input
+given by replacing $0,1$ by $0,01$ respectively. If this input is
+eventually periodic by induction, the successive gaps between zeros
+decode an eventually periodic original input. Interchanging letters
+handles the other case.
+
+Every factor of $\mathbf t$ occurs in a prefix $\sigma^n(0)$, hence in
+each of the two level-$(n+1)$ blocks. This proves bounded gaps between
+occurrences, also after nonerasing coding since every coded factor lies
+in some coded finite factor. In particular $w$ is uniformly recurrent.
+
+Write $X_n=M(\varphi\sigma^n(0))$ and $Y_n=M(\varphi\sigma^n(1))$.
+Then
+\[
+ X_{n+1}=Y_nX_n,\qquad Y_{n+1}=X_nY_n .
+\]
+For $n\ge1$ the blocks have equal lengths $L_n=2^{n-1}(|U|+|V|)$.
+Their matrices are positive, with common trace $t_n$, and for $n\ge2$
+both have determinant one. In particular $t_n>2$ for $n\ge2$.
+The transfers of distinct positive digit words are distinct. Acting
+on the interval $(0,1)$ by the ratio of the coordinates, the last digit
+$j$ restricts the image to $(1/(j+1),1/j)$. Recover that digit and
+cancel its matrix recursively, with the empty word distinguished by its
+full image. As $UV\ne VU$, the two level-one words differ. Distinct
+equal-length words cannot commute, so by induction $X_n,Y_n$ do not
+commute for $n\ge1$.
+
+For $n\ge2$ put
+\[
+ Z_n=X_n+Y_n-t_nI,\quad H_n=X_n-Y_n,\qquad
+ Z=Z_2,\quad D=t_3-2,\quad c_n=\prod_{i=2}^{n-1}t_i .
+\]
+The empty product is one. We have
+\begin{align}
+ Z_n^2&=(t_{n+1}-2)I, & Z_{n+1}&=t_n Z_n,\label{eq:z}\\
+ H_{n+1}&=Z_n H_n, & Z_nH_n&=-H_nZ_n,\label{eq:h}\\
+ t_{n+2}-2&=t_n^2(t_{n+1}-2),&
+ \det H_n&=t_{n+1}+2-t_n^2 .\label{eq:t}
+\end{align}
+Indeed $X_n^2=t_n X_n-I$ and likewise for $Y_n$. The two-by-two
+identity $XY+YX=t(X+Y)+(\tr(XY)-t^2)I$ for common trace $t$ follows
+by polarizing Cayley--Hamilton. Substitution gives~\eqref{eq:z}
+and~\eqref{eq:h}. Squaring the second identity in~\eqref{eq:z} and
+expanding $\det(X_n-Y_n)$ gives~\eqref{eq:t}. In particular
+\begin{equation}\label{eq:iter}
+ Z_n=c_n Z,\qquad t_{n+1}-2=c_n^2 D,\qquad
+ H_n=\left(\prod_{i=2}^{n-1}c_i\right) Z^{n-2}H_2 .
+\end{equation}
+Here $Z$ is traceless with positive off-diagonal entries, $D>0$, and
+$t_n\to+\infty$ in the ordinary real metric.
+
+We also need $\det H_2\ne0$. The positive integral unimodular matrix
+$X_1$ has distinct real quadratic conjugate eigenvalues. Indeed rational
+roots would both be $\pm1$, impossible for a positive matrix of
+determinant $-1$ and positive trace or of determinant one and trace
+greater than two. In an eigenbasis of $X_1$, singularity of
+$H_2=Y_1X_1-X_1Y_1$ would make one off-diagonal entry of $Y_1$ vanish.
+A shared eigenline would give the conjugate line as well, contradicting
+noncommutation.
+
+\subsection*{Three returns}
+Suppose towards a contradiction that $[M_i(w)q]\in\cB_c$ for all $i$.
+Write $S$ for the shift. Define
+\[
+ \cR=\{P:\ (S^{k_j}w,M_{k_j}(w))\longrightarrow(w,P)
+                    \text{ for some } k_j\ge0\}.
+\]
+The exponents need not tend to infinity. This is a compact subgroup
+of $\GL_2(\Zp)$. It is the fibre of a compact orbit closure over $w$.
+To see closure under multiplication, take two returns approximating
+$P$ and $Q$. First choose the second length $b$ with the desired
+precision for $Q$ and agreement of $S^b w$ with $w$ on $r$ letters.
+Then choose the first length $a$ with the desired precision for $P$
+and agreement on $b+r$ letters. The return of length $a+b$ approximates
+$QP$ and agrees on $r$ letters. Inverses are limits of nonnegative
+powers by finiteness of the matrix groups modulo every $p^k$.
+
+Every joint subsequential limit $(X,Y)$ of $(X_n,Y_n)$ belongs to
+$\cR^+\times\cR^+$, where $\cR^+=\cR\cap\SL_2(\Zp)$. In fact, the
+level-$n$ word starts with blocks of types $0,1,1,0,1,0,0$.
+The shifts by $3L_n,5L_n,6L_n$ begin with the entire initial block.
+The respective limiting transfers belong to $\cR^+$ and are
+\[
+ P_3=Y^2X,\qquad P_5=YX P_3,\qquad P_6=XP_5.
+\]
+Consequently $X=P_6P_5^{-1}$ and $Y=P_5P_3^{-1}X^{-1}$ as claimed.
+Closedness gives $\cR^+[q]\subset\cB_c$. If $\cR^+$ is infinite, its
+orbit of $[q]$ has at most two points by Corollary~\ref{cor:finite}.
+Every element of nonzero trace must then fix $[q]$, since interchanging
+two lines forces zero trace.
+
+\section{The trace alternatives}\label{sec:trace}
+\subsection*{All factors are units}
+Suppose $D$ and every $t_i$, $i\ge2$, are $p$-adic units. For any joint
+limit $(X,Y)$ both traces are units and
+$\det(YX-XY)\ne0$ since~\eqref{eq:iter} makes the valuation of
+$\det H_{n+1}$ constant. Thus $\cR^+$ is finite. Otherwise $X,Y$
+would preserve the line $[q]$ and their additive commutator would
+be singular.
+
+For $p=2$, reductions of $X,Y$ have trace one and determinant one
+over $\mathbb F_2$. Both have order three and lie in the same cyclic
+subgroup of $\SL_2(\mathbb F_2)\cong S_3$. In a finite subgroup of
+$\SL_2(\mathbb Z_2)$ the kernel of reduction modulo two is central.
+Indeed each element there squares into $I+4M_2(\mathbb Z_2)$, which
+is torsion free. More generally a nonscalar or scalar matrix $I+p^h E$
+with at least one unit entry in $E$ and $h$ as in Lemma~\ref{lem:ball}
+has exact entrywise depth $h+1$ from $I$ after taking its $p$th power,
+and depth $h$ after taking a power prime to $p$, by binomial expansion.
+An involution in characteristic zero of determinant one is $\pm I$.
+Thus $\langle X,Y\rangle$ is cyclic modulo a central subgroup and is
+abelian, impossible.
+
+For odd $p$, let $s_n=(t_n,t_{n+1})$. All accumulation points are of
+the form $(\tr X,\tr(YX))$ with $X,Y\in\cR^+$, so there are only
+finitely many. By~\eqref{eq:t} the evolution is
+\[
+ F(u,v)=(v,\,2+u^2(v-2)).
+\]
+It permutes this finite limit set, as every limit has a predecessor by
+compactness. Hence for some $k\ge1$, $s_{n+k}-s_n\to0$ $p$-adically.
+On each visited residue class modulo $p$ the map $F$ preserves the
+supremum distance. Indeed $u$ and $v-2$ are units, and subtraction of
+the second coordinates for two points congruent modulo $p$ gives
+\[
+ u^2(v-v')+(u+u')(v'-2)(u-u').
+\]
+The first output coordinate already records $v-v'$ and the multiplier
+of $u-u'$ is a unit. Therefore the distances between $s_{n+k}$ and
+$s_n$ are constant once below one. They must be zero, contradicting
+$t_n\to+\infty$ over the reals.
+
+\subsection*{A nonunit occurs}
+Suppose $p\mid D$ or $p\mid t_i$ for some $i\ge2$.
+By~\eqref{eq:iter} eventually $t_n\equiv2\bmod p$.
+For a matrix $A$ put $\nu(A)=\min_{i,j}\vp(A_{ij})$.
+
+If $p=2$, eventually $t_n\equiv2\bmod4$, so
+$\vp(c_n)=n+O(1)$ and $\nu(H_n)\ge n^2/2-O(n)$.
+The line $[q]$ is not an eigenline of $Z$ by Lemma~\ref{lem:quad}
+and nonperiodicity. Hence
+\[
+ X_n=(t_nI+c_nZ+H_n)/2,\qquad
+ l_n=\vp(\det(q,X_nq))=n+O(1).
+\]
+The scalar $t_n/2$ is a unit and $(2/t_n)X_n$ tends to $I$.
+Take $k=l_n+C$ with $C$ from Lemma~\ref{lem:holes}. For large $n$,
+$X_n\equiv Y_n\bmod 2^k$. The prefix of any $j$ whole level-$n$
+blocks acts modulo $2^k$ as $X_n^j$. By Lemma~\ref{lem:ball} these
+prefixes meet every class in the indicated ball modulo $2^k$, which
+contradicts Lemma~\ref{lem:holes}.
+
+For odd $p$, $\vp(c_n)$ stabilizes at a finite value and $H_n\to0$
+by~\eqref{eq:iter}. Each joint limit has the form
+\[
+ X=Y=(tI+c'Z)/2,\qquad c'\ne0,\quad t\equiv2\bmod p .
+\]
+It has nonzero trace. If $\cR^+$ were infinite, $[q]$ would be an
+eigenline of $X$, hence of $Z$, which is impossible as above.
+Thus $X$ has finite order. Its reduction is unipotent, and the kernel
+of reduction is torsion free by the same binomial calculation. Hence
+$X^p=I$. Since $X$ is nonscalar it has a primitive $p$th root as an
+eigenvalue. Its degree over $\Qp$ is $p-1$ by Eisenstein applied to
+$\Phi_p(1+x)$, so $p=3$ and $t=-1$. This applies to every limit,
+giving
+\begin{equation}\label{eq:order3}
+ p=3,\qquad t_n\longrightarrow-1,\qquad
+ 2v_3(c_n)+v_3(D)=1\quad\text{for all sufficiently large }n.
+\end{equation}
+
+\begin{remark}
+This already settles the question for single digits $a\ne b$ by
+elementary means. In that case $X_1,Y_1$ have determinant one and
+$D=t_1^2(t_2-2)=t_1^2((ab)^2+(a+b)^2)$. A nonzero sum of two integer
+squares has even $3$-adic valuation, by reduction modulo three after
+dividing out their common power of three. This contradicts~\eqref{eq:order3}.
+The next argument covers the unrestricted block case.
+\end{remark}
+
+\section{The order-three case}\label{sec:order}
+We first extract a consequence of a measure rigidity theorem. It applies
+to general digit words and gives a way to use the growth of the
+$p$-adic coordinate alone.
+
+\begin{proposition}\label{prop:box}
+Fix $A\in\mathbb N$ and $c>0$. Let $\cP_{A,c}$ be the set of lines
+$[q]$ for which \emph{some} word $w$ over $\{1,\dots,A\}$ has
+$[M_i(w)q]\in\cB_c$ for every $i\ge0$. The number of classes modulo
+$p^k$ meeting $\cP_{A,c}$ is $\exp(o(k))$ as $k\to\infty$.
+\end{proposition}
+\begin{proof}
+For $x=[0;w_1,w_2,\ldots]$ put $r=(1,-x)^{\mathsf T}$.
+Let $Q_i$ be the denominator of the $i$th convergent, $Q_0=1$.
+The two rows of $M_i$ for $i\ge1$ are the successive numerator-denominator
+pairs of orders $i-1$ and $i$. In particular
+\[
+ \|M_i r\|_\infty\le 1/Q_i,\quad
+ \|M_i^{-\mathsf T}\|_\infty\le 2Q_i,\qquad
+ Q_{i+1}\le(A+1)Q_i ,
+\]
+where the matrix norm is the induced norm. The first estimate follows
+also by inserting the next complete quotient into the convergent formula.
+The estimates hold at $i=0$.
+
+Given $v\in\Z^2\setminus\{0\}$, set $B=\|v\|_\infty$ and
+$e=|r^{\mathsf T}v|>0$. Decompose
+$v=v_2(x,1)^{\mathsf T}+(r^{\mathsf T}v,0)^{\mathsf T}$. For the
+quarter turn $J$ one has $M_i^{-\mathsf T}J=(\det M_i)^{-1}JM_i$.
+Thus
+\[
+ \|M_i^{-\mathsf T}v\|_\infty\le B/Q_i+2Q_i e .
+\]
+Since $e\le2B$, choose $Q_i$ comparable to $\sqrt{B/e}$ within a
+factor $2(A+1)$ using consecutive denominators. Applying the defining
+bound to the integer vector $M_i^{-\mathsf T}v$ gives
+\begin{equation}\label{eq:joint}
+ B\,|r^{\mathsf T}v|\,|q^{\mathsf T}v|_p
+             \ge c/(36(A+1)^2).
+\end{equation}
+If $q_1$ is a unit put $y=-q_2/q_1\in\Zp$. Use $v=(-b,-a)^{\mathsf T}$
+in~\eqref{eq:joint} for $a\ge1$ and $b\ge0$. Then
+\[
+ \max(a,b)|ax-b|\,|ay-b|_p\ge c/(36(A+1)^2).
+\]
+By the uniform assertion of~\cite[Theorem 4.2, (4.4)]{BBEK}, the set of
+such pairs $(x,y)\in[0,1]\times\Zp$ has upper box dimension zero.
+Projection to $y$ is Lipschitz and this chart is isometric for $d_p$.
+If $q_1$ is not a unit, the first coordinate of $A_{w_1}q$ is a unit
+and its line belongs to $\cP_{A,c}$ by shifting the word. Apply the
+finitely many inverse isometries $A_j^{-1}$ to the first chart.
+Zero upper box dimension in this metric is the asserted class count.
+\end{proof}
+
+\subsection*{A choice of lattice at three}
+Assume~\eqref{eq:order3}. All $c_n$ are units and $v_3(D)=1$.
+Write $L=\mathbb Z_3^2$. Since $Z^2=DI$ and $v_3(\det Z)=1$,
+$\ol Z$ modulo three is nonzero of rank one with image equal to its
+kernel. The lattice $ZL$ is precisely the set of vectors reducing into
+that line, as $3L=Z^2L\subset ZL$.
+
+We may arrange $\ol q\notin\ker\ol Z$. If $q\in ZL$, replace $q$ by
+$Z^{-1}q$ and every transfer $B$ at whole block boundaries by $Z^{-1}BZ$.
+The new $q$ is integral and outside $ZL$ since the original $q$ is
+primitive and $Z^2L=3L$. The conjugation fixes $Z$, and changes every
+$H_n$ to $-H_n$ by~\eqref{eq:h}. Thus it just exchanges $X_n,Y_n$,
+so the transformed block transfers remain integral and unimodular.
+The original prefix lines all belong to $\cP_{A,c}$ for
+$A$ the largest digit in either block.
+The transformed lines still meet only $\exp(o(k))$ classes modulo $3^k$.
+Indeed a fixed projective linear transformation over $\mathbb Q_3$ is
+bi-Lipschitz for $d_3$, by the determinant formula and the uniform
+upper and lower bounds on the norm of the image of a normalized vector.
+In the following formulas we retain the same letters for the transformed
+data. In particular the block of type zero is still denoted by $X_n$.
+
+\subsection*{A leading term that moves the line}
+Set $l_n=\nu(H_n)$. Then $l_n\to\infty$, $l_{n+2}=l_n+1$ and
+$l_{n+1}\ge l_n$, by~\eqref{eq:h} and $v_3(D)=1$.
+The errors $e_n=\det H_n$ have valuations $d_n$ with
+$d_{n+1}=d_n+1$ and $d_n\ge2l_n$. From~\eqref{eq:t},
+\[
+ t_{n+1}+1=(t_n-1)(t_n+1)+e_n.
+\]
+For all large $n$ the coefficient $t_n-1$ is a unit. Hence
+$v_3(t_n+1)\ge d_n$ for every sufficiently large $n$.
+Otherwise the strictly smaller valuation would persist forever,
+contradicting $t_n\to-1$.
+
+Take the parity of indices $n$ for which $l_{n+1}=l_n+1$.
+There is exactly one such parity by the two-step identity.
+Then $K_n=3^{-l_n}H_n$ reduces to a nonzero matrix with
+$\ol Z\ol K_n=0$. As its trace is zero and its image is in
+$\ker\ol Z$, the matrix $\ol K_n$ is a nonzero scalar multiple of
+$\ol Z$. For the prefix of three level-$n$ blocks, set $B_n=Y_n^2X_n$.
+By Cayley--Hamilton,
+\[
+ B_n-I=(Y_n^3-I)+Y_n^2H_n,\qquad
+ Y_n^3-I=(t_n+1)((t_n-1)Y_n-I).
+\]
+Modulo three $Y_n$ is $I$ plus a multiple of $\ol Z$ for all large $n$,
+since $2Y_n=t_n I+c_n Z-H_n$ and $t_n\equiv-1\bmod3$.
+Therefore $\ol Y_n^2\ol K_n=\ol K_n$. For $l_n\ge1$ we obtain
+\begin{equation}\label{eq:move}
+ B_n\equiv I\pmod{3^{l_n}},\qquad
+ 3^{-l_n}(B_n-I)\equiv K_n\pmod{3},\qquad
+ v_3(\det(q,B_n q))=l_n .
+\end{equation}
+The last equality uses $\ol q\notin\ker\ol Z$, so that
+$\ol K_n\ol q$ is nonzero and is not collinear with $\ol q$.
+
+\subsection*{Independent choices of prefixes}
+Choose a sufficiently large $n_0$ of that parity. For each subset
+$E\subset\{0,\ldots,m-1\}$ consider the prefix of $w$ of digit length
+\[
+ k_E=\sum_{j\in E} 3L_{n_0+2j}.
+\]
+It is the concatenation, in decreasing order of $j$, of the corresponding
+three-block prefixes. Indeed, when making the level-$n_0+2j$ choice
+the number of blocks already read at this level is a sum of distinct
+$3\cdot4^h$ with $h\ge1$. Its binary expansion consists of disjoint
+pairs of ones followed by at least two zeros. Adding $0,1,2$ gives
+binary digit sum parities $0,1,1$, the required three types. Thus its
+matrix, with conjugation if used above, is the product of the $B_{n_0+2j}$
+for $j\in E$ in \emph{increasing} order from left to right.
+
+For two distinct subsets cancel their common factors of smaller index
+than the first differing index $j$ by isometry. All larger factors are
+the identity modulo $3^{l_{n_0}+j+1}$. The two remaining lines therefore
+differ modulo this power by~\eqref{eq:move}. We have produced $2^m$
+distinct classes modulo $3^{l_{n_0}+m}$, contradicting
+Proposition~\ref{prop:box}. This finishes the order-three case.
+
+\section{Consequences and scope}
+We have proved Theorem~\ref{thm:main} for $w$ itself. If $w'$ is a limit
+of shifts of $w$, every finite factor of $w$ occurs with bounded gaps
+in $w'$, by uniform recurrence. In particular some shifts of $w'$ tend
+to $w$. If $w'$ had a line satisfying a uniform constant, take the
+corresponding shifted lines along a converging subsequence. The limit
+line would satisfy the same constant for $w$ by closedness at each
+fixed prefix length. This proves the full assertion.
+
+\begin{corollary}\label{cor:plc}
+Suppose a real number $\alpha$ has
+$\inf_{m\ge1}m\|m\alpha\|_{\R/\Z}|m|_p>0$.
+For every fixed pair $U,V$ as in Theorem~\ref{thm:main}, there is
+a finite upper bound on the lengths of factors common to the continued
+fraction digit word of $\alpha$ and $\varphi(\mathbf t)$.
+\end{corollary}
+\begin{proof}
+The lower bound implies bounded partial quotients, since $|m|_p\le1$.
+Unbounded common lengths would give positions tending to infinity with
+unbounded common lengths as well, by discarding the first half of each
+matched block. Pass to a converging subsequence of the tails together
+with the projective coordinates obtained by starting at $(0,1)^{\mathsf T}$
+and applying the preceding transfers. The word coordinate is in the
+shift-orbit closure of $w$. Proposition 2 of~\cite{Bad} puts the limit
+in $\Lmad$, a contradiction.
+\end{proof}
+
+This concerns occurrences inside a possibly nonrecurrent continued
+fraction. The result of~\cite{BBEK} for eventually recurrent continued
+fractions already covers the case where the original word itself is
+Thue--Morse. The argument here uses uniform recurrence of the coded
+language, with no recurrence assumed of the original continued fraction.
+It does not classify all minimal subsets of $\Lmad$, nor prove the
+$p$-adic Littlewood conjecture.
+
+\appendix
+\section{Elementary construction of the two multipliers}
+For completeness, only pigeonhole arguments are needed for the
+algebraic numbers used in Lemma~\ref{lem:quad}. Work with $D>0$
+nonsquare. There are infinitely many distinct integer pairs $(x,y)$
+with $y>0$ and $|x-y\sqrt D|\le 1/y$ by pigeonholing the fractional
+parts of $j\sqrt D$, $0\le j\le N$, and letting $N$ tend to infinity.
+The nonzero norms $x^2-Dy^2$ are bounded, so pass to an infinite
+subsequence with common norm $h$ and common pair of residues modulo
+$|h|$. The quotient of two distinct positive $x+y\sqrt D$ from this
+subsequence belongs to $\Z[\sqrt D]$ by multiplying through by the
+conjugate denominator. It has norm one and we can take it larger than
+one. This gives the totally positive unit $\eta$.
+
+Let $\delta\in\Zp$ be the root corresponding to the chosen embedding.
+For each $m\ge1$ choose by pigeonhole a nonzero integer pair
+$(x_m,y_m)$ of maximum norm at most $2p^{m/2}$ with
+$x_m+\delta y_m\equiv0\bmod p^m$. Then $\gamma_m=x_m+y_m\sqrt D$
+has norm $h_m p^m$ with $0<|h_m|\le4(1+D)$. Pass to a subsequence with
+fixed $h_m=h$, fixed conjugate valuation $v_2(\gamma_m)$ (it is between
+zero and $v_p(h)$), and common coefficient residues modulo the prime-to-$p$
+part of $|h|$. For $n>m$ in this subsequence
+$\rho=\gamma_n/\gamma_m$ has norm $p^{n-m}$ and valuations $n-m,0$.
+The residue condition, after multiplication by $\ol{\gamma_m}$,
+leaves only powers of $p$ in the denominators of the two rational
+coefficients of $\rho$. Its trace is $p$-integral by the two valuations,
+hence integral. Thus $\rho$ satisfies a monic quadratic with integer
+coefficients. Taking $\beta=\rho^2$ gives the required total positivity
+and $s=2(n-m)$.
+
+
+\section*{AI-Assistance Disclosure}
+Proof exploration, manuscript drafting, multi-role internal mathematical auditing, verification scripting, and \LaTeX{} typesetting were conducted with AI assistance (OpenAI Astra 6.3). All theorems and proofs in this paper are unconditional and do not rely on numerical or symbolic computation; the accompanying verification archive is provided solely as an independent sanity check on finite identities and instances. Independent human peer review and formal historical priority remain unestablished.
+
+\begin{thebibliography}{9}
+\bibitem{Bad} D. Badziahin.
+\emph{On continued fraction expansion of potential counterexamples to
+$p$-adic Littlewood conjecture}. \arx{1406.3594}, Proposition 2 and
+remark following Theorem 4, p.~6. See also the
+\href{https://secure.maths.usyd.edu.au/u/pubs/publist/preprints/2017/badziahin-8.pdf}{Sydney manuscript},
+remark following Theorem 6, p.~9.
+\bibitem{BBEK} D. Badziahin, Y. Bugeaud, M. Einsiedler and D. Kleinbock.
+\emph{On the complexity of a putative counterexample to the $p$-adic
+Littlewood conjecture}. \href{https://doi.org/10.1112/S0010437X15007393}{Compositio Math. \textbf{151} (2015), 1647--1662}.
+\arx{1405.5545}, Theorem 4.2, especially the uniform assertion (4.4).
+\bibitem{deM} B. de Mathan.
+\emph{Sur l'approximation rationnelle $p$-adique}.
+\href{https://doi.org/10.5802/jtnb.1089}{J. Th\'eor. Nombres Bordeaux \textbf{31} (2019), 417--430}.
+\bibitem{BDM} Y. Bugeaud and B. de Mathan.
+\emph{Simultaneous multiplicative rational approximation to a real and a
+$p$-adic numbers}. \href{https://doi.org/10.1016/j.jnt.2025.06.008}{J. Number Theory \textbf{279} (2026), 564--578}.
+\arx{2507.16503}, Theorems 1.1 and 1.2.
+\end{thebibliography}
+\end{document}
+

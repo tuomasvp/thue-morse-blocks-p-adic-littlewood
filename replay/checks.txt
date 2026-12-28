@@ -1,0 +1,6 @@
+Ordered noncommuting codes checked 1464. Matrix levels 5856. Single-letter identities 6.
+Full residue balls checked 1302 across primes 2, 3, 5 and 7.
+Two-adic prefix tests at level 18 with 128 distinct classes each 30
+Order-three finite model, starting on fixed residue line False, 4096 distinct classes mod 3^27.
+Order-three finite model, starting on fixed residue line True, 4096 distinct classes mod 3^27.
+Test code U (7625597484985, 7625597484987, 7625597484987, 3812796351010, 3812791568039, 7625597484987) V (7625597484985, 7625597484987, 7625597484987, 3812801133979, 3812805916946, 7625597484987)
